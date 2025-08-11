@@ -1,11 +1,27 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { HeroSection } from "../sections/Hero";
+import { FeaturesCardSection } from "../sections/FeaturesCard";
+import { BottleSwitcher } from "../components/3dtsx/BottleSwitcher";
+import { LastestPosts } from "../sections/LastestPosts";
+import { getCollection } from "astro:content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = await getCollection("blog");
+const lastestPosts = posts
+	.sort((a: any, b: any) => {
+		if (a.data.pubDate.valueOf() === b.data.pubDate.valueOf()) return 0;
+		return a.data.pubDate.valueOf() > b.data.pubDate.valueOf() ? -1 : 1;
+	})
+	.slice(0, 4);
 ---
 
 <Layout>
-	<Welcome />
+	<HeroSection client:visible />
+	<FeaturesCardSection client:visible />
+	<div id="bottle-switcher">
+		<BottleSwitcher client:visible />
+	</div>
+	<LastestPosts lastestPosts={lastestPosts} client:visible />
 </Layout>
+
+<style></style>
